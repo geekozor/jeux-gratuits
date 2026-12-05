@@ -515,13 +515,15 @@ for (const g of [...offerts, ...bientot, ...f2p, ...indes, ...demos, ...libres])
 // ---------- 3 quater. Liste faite à la main : bandes-annonces YouTube (data/bandes-annonces.json) ----------
 // YouTube permet d'intégrer une vidéo connue sans clé ; on vérifie seulement qu'elle existe toujours.
 const bandesAnnonces = JSON.parse(await readFile(new URL('../data/bandes-annonces.json', import.meta.url), 'utf8'));
-for (const g of [...f2p, ...libres]) {
+for (const g of [...offerts, ...essais, ...f2p, ...demos, ...libres]) {
   const id = bandesAnnonces[g.titre];
   const d = details.get(g.id) ?? {};
   if (!id || d.videos?.length) continue;
   await facultatif(`YouTube ${g.titre}`, async () => {
     const o = await getJson(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + id)}`);
-    details.set(g.id, { ...d, videos: [{ nom: o.title, youtube: id, miniature: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` }], sourceVideo: 'YouTube' });
+    // Sans captures : trois images que YouTube tire de la vidéo (début, milieu, fin).
+    const captures = d.captures?.length ? d.captures : ['hq1', 'hq2', 'hq3'].map((n) => `https://i.ytimg.com/vi/${id}/${n}.jpg`);
+    details.set(g.id, { ...d, captures, videos: [{ nom: o.title, youtube: id, miniature: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` }], sourceVideo: 'YouTube' });
   });
 }
 
