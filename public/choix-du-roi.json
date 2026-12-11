@@ -1,25 +1,25 @@
 [
-  { "jeu": "Mark of the Deep", "verdict": "Un metroidvania pirate exigeant et superbe : le plus gros cadeau de la semaine, fonce !" },
-  { "jeu": "GigaBash", "verdict": "Des kaijus qui se tapent dessus entre potes : le jeu parfait pour devenir roi des Titans." },
-  { "jeu": "Lonesome Village (Mobile)", "verdict": "Un petit jeu d'énigmes tout doux à glisser dans ta poche, idéal dans le métro." },
+  { "jeu": "Skull and Bones Deluxe Edition", "verdict": "Le jeu de pirates d'Ubisoft, en édition Deluxe et offert : hisse le drapeau noir avant le 17 décembre !" },
+  { "jeu": "Horn (Mobile)", "verdict": "Une vraie aventure à la Zelda sur ton téléphone, avec des géants de pierre à libérer : un petit bijou." },
+  { "jeu": "Will Glow the Wisp (itchio)", "verdict": "Un jeu de plateformes hypnotique où il faut esquiver des pluies de balles : court, beau et nerveux." },
 
-  { "jeu": "Rocket League", "verdict": "Du foot avec des voitures à réaction : facile à prendre en main, impossible à lâcher." },
-  { "jeu": "Marvel Rivals", "verdict": "Les héros Marvel en 6 contre 6, nerveux et spectaculaire : le meilleur jeu de héros gratuit du moment." },
-  { "jeu": "Guild Wars 2", "verdict": "Un MMO immense dont le jeu de base est gratuit : des centaines d'heures d'aventure, sans abonnement." },
+  { "jeu": "Warframe", "verdict": "Des ninjas de l'espace et plus de 10 ans de contenu : le free-to-play le plus généreux du marché." },
+  { "jeu": "Star Wars: The Old Republic", "verdict": "Un vrai RPG Star Wars de BioWare, avec huit histoires jouables gratuitement et doublées en français." },
+  { "jeu": "The Finals", "verdict": "Un jeu de tir où tout le décor peut être détruit : chaque partie est un feu d'artifice." },
 
-  { "jeu": "itchhttpstobyfoxitchiodeltarune", "verdict": "Par le créateur d'Undertale : drôle, touchant, et des combats où tu peux épargner tout le monde. Un bijou." },
-  { "jeu": "itchhttpsgraeboritchiosortthecourt", "verdict": "Tu joues un roi qui répond oui ou non à ses sujets : forcément, le Roi approuve ! Parfait pour 20 minutes." },
-  { "jeu": "itchhttpssampersonitchiodesktopgoose", "verdict": "Une oie qui sème le chaos sur ton bureau : totalement inutile, donc indispensable." },
+  { "jeu": "itchhttpsninjamuffin24itchiofunkin", "verdict": "Le jeu de rythme culte qui a conquis Internet : des duels de chant ultra entraînants, à jouer au clavier." },
+  { "jeu": "itchhttpsncaseitchiowbwwb", "verdict": "Cinq minutes de jeu qui te font réfléchir sur les infos et les réseaux sociaux : malin et marquant." },
+  { "jeu": "itchhttpsncaseitchioanxiety", "verdict": "Tu joues l'anxiété d'un humain, un petit loup qui veut le protéger : drôle, touchant et très bien vu." },
 
-  { "jeu": "nin3185680", "verdict": "Le grand RPG des créateurs de Persona : une démo généreuse pour savoir si tu craques." },
-  { "jeu": "nin2439847", "verdict": "Plongée le jour, restaurant de sushis la nuit : un mélange improbable et génial, à tester avant d'acheter." },
-  { "jeu": "nin2785804", "verdict": "Tout se casse, tout se creuse : le gros jeu de plateforme de la Switch 2, à essayer gratuitement." },
+  { "jeu": "nin1987653", "verdict": "Samus face à des robots impitoyables : le meilleur Metroid en 2D, à essayer gratuitement." },
+  { "jeu": "nin2267059", "verdict": "Huit héros, huit histoires et des graphismes rétro sublimes : la démo te laisse garder ta sauvegarde." },
+  { "jeu": "nin2882297", "verdict": "Le grand RPG d'Atlus refait à neuf : vie de lycéen le jour, combats de monstres la nuit." },
 
-  { "jeu": "SuperTuxKart", "verdict": "Un jeu de kart coloré à jouer en ligne ou entre amis, gratuit pour toujours." },
-  { "jeu": "0 A.D.", "verdict": "Un vrai jeu de stratégie à la Age of Empires, gratuit et libre : fans de stratégie, foncez." },
-  { "jeu": "The Battle for Wesnoth", "verdict": "De la stratégie au tour par tour dans un monde fantasy, avec des dizaines de campagnes : gratuit et sans fin." },
+  { "jeu": "Xonotic", "verdict": "Un jeu de tir d'arène à mille à l'heure, à la Quake : libre, sans boutique et gratuit pour toujours." },
+  { "jeu": "Warzone 2100", "verdict": "Un vrai jeu de stratégie en temps réel des années 90, rendu libre : tu construis ta base et tes propres unités." },
+  { "jeu": "Unciv", "verdict": "Un Civilization gratuit et libre, sur PC et téléphone : « encore un tour » jusqu'à 3 heures du matin." },
 
-  { "jeu": "The Elder Scrolls II: Daggerfall", "verdict": "L'ancêtre de Skyrim, avec une carte grande comme un pays : le jeu de rôle le plus fou des années 90." },
-  { "jeu": "Flight of the Amazon Queen", "verdict": "Une aventure pleine d'humour dans la jungle, façon Indiana Jones : idéale pour découvrir le point-and-click." },
-  { "jeu": "Beneath a Steel Sky (1994)", "verdict": "Un grand classique de l'aventure cyberpunk, offert pour de vrai par ses créateurs : rétro et légal !" }
+  { "jeu": "StarCraft", "verdict": "Le jeu de stratégie légendaire de Blizzard, extension Brood War comprise, offert par Blizzard lui-même." },
+  { "jeu": "Unreal Tournament", "verdict": "Le roi des jeux de tir en arène de 1999, rendu gratuit avec l'accord d'Epic : headshot !" },
+  { "jeu": "Command & Conquer", "verdict": "Le jeu qui a lancé la stratégie en temps réel, déclaré gratuit par EA : GDI ou Nod, choisis ton camp." }
 ]
