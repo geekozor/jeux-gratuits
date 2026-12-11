@@ -651,6 +651,12 @@ $('#installer').addEventListener('click', () => { invite.prompt(); $('#installer
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+// L'appli installée reste en mémoire : rouverte (ou ouverte par une notification) après 10 min, on recharge pour avoir la liste du jour.
+const ouvertLe = Date.now();
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && Date.now() - ouvertLe > 10 * 60 * 1000) location.reload();
+});
+
 // Notifications push (OneSignal) : nouveaux jeux offerts et rappel < 24 h, envoyés par scripts/notifications.mjs.
 // iPhone : uniquement depuis l'appli installée (règle d'Apple), sinon on explique comment l'installer.
 const boutonAlertes = $('#alertes');
