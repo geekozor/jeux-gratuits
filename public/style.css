@@ -446,3 +446,45 @@ footer { margin-top: 40px; border-top: 1px solid var(--bord); padding-top: 28px;
   .fermer:hover { background: var(--texte); color: var(--fond); }
 }
 @media (prefers-reduced-motion: reduce) { .carte img, .sans-image { transition: none; } }
+
+/* ========== Couleurs du logo (13/12/2026) : dégradé bleu-violet, halos, barre d'onglets qui se fond dans l'en-tête ========== */
+:root { --degrade: linear-gradient(110deg, #2ec8ff, #8a3cff); }
+
+/* Fond : halos plus présents, comme sur l'accueil */
+html {
+  background:
+    radial-gradient(55vmax 45vmax at 10% -5%, rgba(138, 60, 255, .30), transparent 60%),
+    radial-gradient(50vmax 40vmax at 100% 30%, rgba(46, 200, 255, .16), transparent 60%),
+    radial-gradient(50vmax 40vmax at 30% 110%, rgba(217, 180, 106, .12), transparent 60%),
+    var(--fond);
+  background-attachment: fixed;
+}
+
+/* Titre du site en dégradé */
+h1 { background: linear-gradient(110deg, #fff 20%, #bfe9ff 55%, #c9a8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Onglet actif et puces : dégradé du logo */
+.onglets button[aria-selected="true"], .onglets button[aria-selected="true"]:hover { background: var(--degrade); border-color: transparent; color: #fff; box-shadow: 0 6px 20px -6px rgba(138, 60, 255, .7); }
+.puces button[aria-pressed="true"] { background: rgba(138, 60, 255, .16); border-color: #8a3cff; color: #fff; }
+
+/* Bouton Récupérer : dégradé lumineux */
+.recuperer { background: var(--degrade); color: #fff; box-shadow: 0 8px 22px -8px rgba(46, 200, 255, .65); }
+
+/* Cartes : liseré coloré discret, lueur au survol */
+.carte { border-color: rgba(138, 60, 255, .18); }
+.section::before { background: var(--degrade); width: 36px; height: 2px; border-radius: 2px; }
+
+@media (hover: hover) {
+  .recuperer:hover { background: var(--degrade); color: #fff; filter: brightness(1.12); box-shadow: 0 10px 30px -6px rgba(138, 60, 255, .8); }
+  .carte:hover { border-color: rgba(46, 200, 255, .55); box-shadow: 0 18px 50px -18px rgba(46, 200, 255, .55), 0 0 0 1px rgba(138, 60, 255, .25); }
+  .carte.roi:hover { border-color: var(--or); box-shadow: 0 18px 50px -18px rgba(217, 180, 106, .6); }
+}
+
+/* Bande des onglets : invisible en haut de page (elle se fond dans l'en-tête),
+   elle ne prend un fond de verre que quand elle reste collée pendant qu'on fait défiler. */
+.onglets { background: rgba(8, 8, 10, .72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; }
+@supports (animation-timeline: scroll()) {
+  .onglets { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none;
+    animation: colle linear both; animation-timeline: scroll(root); animation-range: 0 140px; }
+  @keyframes colle { to { background: rgba(8, 8, 10, .72); backdrop-filter: blur(14px); border-bottom-color: rgba(255, 255, 255, .07); } }
+}
