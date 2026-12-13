@@ -309,3 +309,140 @@ body.fiche-ouverte { overflow: hidden; }
 .historique .titre { flex: 1; min-width: 0; }
 .historique small { display: block; color: var(--doux); font-size: 12px; }
 .historique s { color: var(--doux); flex: none; }
+
+/* ========== Design « premium » (13/12/2026), aligné sur l'accueil et le guide ========== */
+:root {
+  --fond: #08080a;
+  --carte: #111114;
+  --bord: rgba(255, 255, 255, .09);
+  --texte: #f4f1ea;
+  --doux: #8b8a92;
+  --accent: #2ec8ff;       /* le bleu de la carte « Les jeux gratuits » de l'accueil */
+  --sur-accent: #04131a;
+  --alerte: #f3b54a;
+  --or: #d9b46a; --or-clair: #f3dfae;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+html {
+  background:
+    radial-gradient(60vmax 40vmax at 15% -10%, rgba(138, 60, 255, .14), transparent 60%),
+    radial-gradient(50vmax 40vmax at 110% 110%, rgba(46, 200, 255, .08), transparent 60%),
+    var(--fond);
+  background-attachment: fixed;
+}
+body { background: transparent; font-family: "Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+/* Grain de film, comme l'accueil (body::before est déjà pris par la bande de l'iPhone) */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* En-tête : titre au style de l'accueil, sous-titre en or */
+h1 { font-size: 24px; font-weight: 500; letter-spacing: -.04em; }
+.sous-titre { color: var(--or); font-weight: 500; letter-spacing: .02em; }
+#langue, #alertes, #suivis, .selects select, #recherche { background: rgba(255, 255, 255, .03); border-color: var(--bord); }
+#installer, .badge.nouveau, .onglets button[aria-selected="true"], .recuperer, .carte .case-recupere:has(input:checked) .rond { color: var(--sur-accent); }
+
+/* Onglets et puces : pilules fines ; l'onglet actif en ivoire, comme un bouton de l'accueil */
+.onglets { background: color-mix(in srgb, var(--fond) 80%, transparent); }
+.onglets button { border-radius: 99px; background: transparent; font-weight: 500; transition: all .5s var(--ease); }
+.onglets button[aria-selected="true"] { background: var(--texte); border-color: var(--texte); color: var(--fond); }
+#recherche { border-radius: 14px; padding: 12px 14px; }
+
+/* Cartes : verre sombre, coins plus ronds, relevé doux au survol */
+.carte {
+  border-radius: 20px; border-color: var(--bord);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+  transition: transform .8s var(--ease), border-color .6s var(--ease);
+  animation: entre .9s var(--ease) both;
+}
+@keyframes entre { from { opacity: 0; transform: translateY(16px); } }
+.carte h2 { font-weight: 500; letter-spacing: -.02em; }
+.corps { padding: 14px 16px 16px; }
+.badge { border-radius: 99px; background: rgba(255, 255, 255, .06); }
+.badge.genre { background: none; }
+.pastille { box-shadow: 0 4px 16px rgba(0, 0, 0, .5); }
+.recuperer { border-radius: 99px; font-weight: 600; transition: filter .4s var(--ease); }
+.partager, .suivre, .bande-annonce, .effacer, .voir-plus { border-radius: 99px; }
+.economies, .historique { border-radius: 16px; background: rgba(255, 255, 255, .03); }
+
+/* Choix du Roi : l'or de l'accueil */
+.carte.roi { border: 1px solid color-mix(in srgb, var(--or) 70%, transparent); box-shadow: 0 0 30px rgba(217, 180, 106, .18); }
+.badge.roi { background: linear-gradient(110deg, var(--or), var(--or-clair)); }
+
+/* Fiche ouverte : même fond que la page */
+.fiche { background: var(--fond); }
+
+@media (hover: hover) {
+  .carte:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-6px); }
+  .onglets button[aria-selected="true"]:hover { color: var(--fond); border-color: var(--texte); }
+}
+@media (prefers-reduced-motion: reduce) { .carte { animation: none; } }
+
+/* Fiche d'un jeu : glisse vers le haut à l'ouverture, redescend en fondu à la fermeture.
+   Tout en CSS (app.js inchangé) ; un vieux navigateur l'ouvre et la ferme sans animation, comme avant. */
+.fiche {
+  transition: opacity .45s var(--ease), translate .7s var(--ease), scale .7s var(--ease), display .7s allow-discrete;
+}
+.fiche[hidden] { display: none; opacity: 0; translate: 0 48px; scale: .97; }
+@starting-style { .fiche:not([hidden]) { opacity: 0; translate: 0 48px; scale: .97; } }
+@media (prefers-reduced-motion: reduce) { .fiche { transition: none; } }
+
+/* ---------- Finitions « haut de gamme » ---------- */
+/* Plus d'air, une hiérarchie typographique nette, une seule couleur vive utilisée avec parcimonie */
+header { padding-top: calc(env(safe-area-inset-top) + 22px); padding-bottom: 6px; }
+.titre { gap: 14px; }
+.titre > img { width: 52px; height: 52px; filter: drop-shadow(0 6px 18px rgba(138, 60, 255, .35)); }
+h1 { font-size: clamp(26px, 4.4vw, 44px); line-height: 1; letter-spacing: -.05em; }
+.sous-titre > span:first-child { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.sous-titre { margin-top: 6px; }
+
+.onglets { border-bottom-color: var(--bord); padding-block: 12px; }
+.onglets button { border-color: var(--bord); color: var(--doux); }
+.filtres { padding-top: 16px; }
+.puces button { border-color: var(--bord); }
+.puces button[aria-pressed="true"] { background: rgba(46, 200, 255, .08); }
+
+main { padding-top: 20px; }
+.resume { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.grille { gap: 22px; }
+/* Titres de section : petit trait doré, grand titre fin */
+.section { display: flex; align-items: center; gap: 14px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 500; letter-spacing: -.035em; margin: 18px 0 2px; }
+.section::before { content: ""; width: 28px; height: 1px; background: var(--or); flex: none; }
+.intro-section { max-width: 60ch; line-height: 1.55; }
+
+/* Cartes : l'image se fond dans la carte et s'approche doucement au survol */
+.carte img, .sans-image { transition: transform 1.2s var(--ease); }
+.carte > .ouvrir { position: relative; overflow: hidden; }
+.carte > .ouvrir::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgba(8, 8, 10, .55)); pointer-events: none; }
+.carte h2 { font-size: 17px; line-height: 1.2; }
+.meta { letter-spacing: .02em; }
+.desc { line-height: 1.5; }
+/* Temps restant : verre sombre, texte couleur d'alerte (rouge plein gardé pour les dernières heures) */
+.pastille { background: rgba(8, 8, 10, .85); color: var(--alerte); border: 1px solid rgba(243, 181, 74, .45); font-weight: 600; }
+.pastille.urgente { background: rgba(217, 45, 32, .9); color: #fff; border-color: transparent; }
+.carte .case-recupere .rond { background: rgba(8, 8, 10, .7); border: 1px solid rgba(255, 255, 255, .45); }
+
+/* Bouton principal : ivoire sobre, il devient bleu au survol */
+.recuperer { background: var(--texte); color: var(--fond); letter-spacing: .01em; transition: background .5s var(--ease), color .5s var(--ease); }
+.partager, .suivre { border-color: var(--bord); }
+
+/* Fiche : grande image qui se fond dans la page, titre éditorial */
+.fiche-contenu { position: relative; }
+.fiche-image { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.fiche .corps { padding: 0 20px 32px; margin-top: -40px; position: relative; gap: 14px; }
+.fiche h2 { font-size: clamp(28px, 5vw, 42px); font-weight: 500; letter-spacing: -.045em; line-height: 1.02; }
+.fiche h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--or); font-weight: 500; margin-top: 22px; }
+.fiche .texte { line-height: 1.65; font-size: 15px; }
+.fermer { background: rgba(8, 8, 10, .55); color: var(--texte); border: 1px solid rgba(255, 255, 255, .25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); font-weight: 500; }
+.bande-annonce { border-radius: 99px; border-color: var(--bord); }
+.captures img, .video { border-radius: 16px; }
+
+footer { margin-top: 40px; border-top: 1px solid var(--bord); padding-top: 28px; line-height: 1.6; }
+
+@media (hover: hover) {
+  .carte:hover img, .carte:hover .sans-image { transform: scale(1.05); }
+  .recuperer:hover { background: var(--accent); color: var(--sur-accent); filter: none; }
+  .fermer:hover { background: var(--texte); color: var(--fond); }
+}
+@media (prefers-reduced-motion: reduce) { .carte img, .sans-image { transition: none; } }

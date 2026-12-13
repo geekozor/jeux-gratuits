@@ -577,8 +577,10 @@ $('#plateformes').addEventListener('click', (e) => {
   const b = e.target.closest('[data-plateforme]');
   if (!b) return;
   const p = b.dataset.plateforme;
-  if (!p) etat.plateformes.clear();
-  else if (!etat.plateformes.delete(p)) etat.plateformes.add(p); // clic = cocher / décocher
+  // Une seule plateforme à la fois : re-cliquer la plateforme choisie revient à « Toutes »
+  const deja = etat.plateformes.has(p);
+  etat.plateformes.clear();
+  if (p && !deja) etat.plateformes.add(p);
   afficher();
 });
 // Clic vers la boutique (Steam, Epic…) : ce qui comptera pour les liens affiliés

@@ -77,7 +77,8 @@ Ce fichier est lu automatiquement au début de chaque conversation ouverte dans 
 - Instructions « Comment le récupérer » (15/11/2026) : les 60 textes différents traduits à la main par Claude, dans `cache.trad` (clé = hash du texte), copiés dans la fiche en `tradInstructions`. Les nouvelles arrivent en anglais (l'API ne les traduit pas) : à refaire à la main de temps en temps.
 
 ## Déjà fait
-- Filtres multiples : plateformes, genre, tri, recherche.
+- Filtres : plateformes, genre, tri, recherche. Une seule plateforme à la fois depuis le 13/12/2026 (re-cliquer = « Toutes ») ; avant, on pouvait en cumuler.
+- Design « premium » (en ligne le 13/12/2026), aligné sur geekozor.github.io/accueil et le guide : fin de `style.css` (fond #08080a, Space Grotesk partout, bouton Récupérer ivoire, accent bleu #2ec8ff, or pour le Roi, fiche animée à l'ouverture et à la fermeture en CSS). Les icônes de l'appli restent celles d'avant.
 - Fiche de jeu à l'adresse `#<id>` : un lien partagé l'ouvre directement, le bouton retour la ferme.
 - Bouton Partager. Compteur « X $ de jeux offerts » retiré le 19/11/2026 : même sans les lots, les prix IndieGala gonflés (29,99 $ le petit jeu) en faisaient plus de la moitié. Prix affichés en euros (`public/prix.js`, taux fixe).
 - Badges « Nouveau » et « Plus que N h ».
