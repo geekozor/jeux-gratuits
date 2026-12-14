@@ -24,6 +24,7 @@
     { "titre": "Star Trek Online", "plateformes": ["ps4", "xboxone"] },
     { "titre": "DC Universe Online", "plateformes": ["ps5", "ps4", "xboxseries", "xboxone", "switch"] },
     { "titre": "Path of Exile", "plateformes": ["ps4", "xboxone"] },
+    { "titre": "Path of Exile 2", "plateformes": ["ps5", "xboxseries"] },
     { "titre": "Delta Force", "plateformes": ["ps5", "xboxseries", "mobile"] },
     { "titre": "Naraka: Bladepoint", "plateformes": ["ps5", "xboxseries", "xboxone"] },
     { "titre": "Phantasy Star Online 2 New Genesis", "plateformes": ["ps5", "ps4", "xboxseries", "xboxone"] },
