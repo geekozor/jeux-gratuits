@@ -488,3 +488,6 @@ h1 { background: linear-gradient(110deg, #fff 20%, #bfe9ff 55%, #c9a8ff); -webki
     animation: colle linear both; animation-timeline: scroll(root); animation-range: 0 140px; }
   @keyframes colle { to { background: rgba(8, 8, 10, .72); backdrop-filter: blur(14px); border-bottom-color: rgba(255, 255, 255, .07); } }
 }
+/* Retour à l'accueil du site (jeux gratuits + guide) */
+.vers-accueil { display: inline-block; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--doux, #9aa3b2); text-decoration: none; }
+.vers-accueil:hover, .vers-accueil:focus-visible { color: var(--or, #ffd34d); }
