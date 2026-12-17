@@ -629,6 +629,74 @@ for (const d of details.values()) {
   if (ti) d.tradInstructions = ti;
 }
 
+// ---------- 4 bis. Fiches complétées : textes français officiels et médias manquants ----------
+// shortcut: repère le français par ses petits mots, suffisant pour trier un texte Steam français d'un anglais.
+const enFrancais = (t) => (` ${t} `.match(/\s(le|la|les|des|du|une|est|et|vous|avec|dans|pour|sur|au|aux)\s/gi) ?? []).length >= 2;
+const sansFr = (g) => { const t = g.trad?.fr; return !(typeof t === 'string' ? t : t?.description); };
+// Démos Steam sans texte français : la fiche Steam en français de la démo, sinon celle du jeu complet (texte de
+// l'éditeur), et les vidéos / captures du jeu complet si la démo n'en a pas. Lu une fois par démo, 25 par passage.
+cache.steamDemoFr ??= {};
+let demoFrFaits = 0;
+for (const g of demos.filter((g) => g.id.startsWith('sdemo'))) {
+  const id = g.id.slice(5), d = details.get(g.id) ?? {};
+  const besoin = sansFr(g) || !d.videos?.length || !d.captures?.length;
+  if (besoin && !(id in cache.steamDemoFr) && demoFrFaits++ < Number(process.env.MAX_DEMO_FR ?? 25)) {
+    await facultatif(`Démo Steam en français ${g.titre}`, async () => {
+      const a = (await getJson(`https://store.steampowered.com/api/appdetails?appids=${id}&cc=fr&l=french`))[id]?.data;
+      if (!a) throw new Error('fiche vide');
+      const pid = a.fullgame?.appid;
+      const p = pid ? (await getJson(`https://store.steampowered.com/api/appdetails?appids=${pid}&cc=fr&l=french`))[pid]?.data : null;
+      const fr = [a.short_description, p?.short_description].map((t) => entites(t ?? '').trim()).find(enFrancais) ?? null;
+      cache.steamDemoFr[id] = { fr, jeu: p?.name ?? null,
+        videos: (p?.movies ?? []).filter((m) => m.hls_h264).slice(0, 3).map((m) => ({ nom: m.name, hls: m.hls_h264, miniature: m.thumbnail })),
+        captures: (p?.screenshots ?? []).slice(0, 8).map((c) => c.path_full) };
+    });
+  }
+  const c = cache.steamDemoFr[id];
+  if (!c) continue;
+  if (c.fr && sansFr(g)) g.trad = { ...g.trad, fr: c.fr };
+  // Médias du jeu complet, seulement pour le champ vide ; la source le dit dans la fiche.
+  const n = { ...d };
+  if (!d.videos?.length && c.videos.length) Object.assign(n, { videos: c.videos, source: `Steam (jeu complet ${c.jeu})` });
+  if (!d.captures?.length && c.captures.length) n.captures = c.captures;
+  details.set(g.id, n);
+}
+// Jeux et démos GOG : GOG ne donne qu'une description anglaise. Si le même jeu est sur Steam (même nom,
+// type « game »), on prend son texte officiel en français et, seulement pour un champ vide, ses vidéos et captures.
+cache.gogFr ??= {};
+let gogFrFaits = 0;
+for (const g of [...f2p, ...demos, ...libres].filter((g) => g.id.startsWith('gog'))) {
+  const d = details.get(g.id) ?? {};
+  if (!(sansFr(g) || !d.videos?.length || !d.captures?.length)) continue;
+  const nom = g.titre.replace(/[™®]/g, '').replace(/\s*[-–:]?\s*(demo|prologue demo)$/i, '').trim();
+  if (!(g.id in cache.gogFr) && gogFrFaits++ < Number(process.env.MAX_GOG_FR ?? 25)) {
+    await facultatif(`Steam pour GOG ${nom}`, async () => {
+      const r = await getJson(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(nom)}&cc=FR&l=french`);
+      const app = r.items?.find((i) => memeJeu(nom, i.name)); // dans le doute, rien plutôt qu'un mauvais jeu
+      if (!app) { cache.gogFr[g.id] = null; return; }
+      const a = (await getJson(`https://store.steampowered.com/api/appdetails?appids=${app.id}&cc=fr&l=french`))[app.id]?.data;
+      if (a?.type !== 'game') { cache.gogFr[g.id] = null; return; }
+      const fr = entites(a.short_description ?? '').trim();
+      cache.gogFr[g.id] = { fr: enFrancais(fr) ? fr : null, jeu: a.name,
+        videos: (a.movies ?? []).filter((m) => m.hls_h264).slice(0, 3).map((m) => ({ nom: m.name, hls: m.hls_h264, miniature: m.thumbnail })),
+        captures: (a.screenshots ?? []).slice(0, 8).map((c) => c.path_full) };
+    });
+  }
+  const c = cache.gogFr[g.id];
+  if (!c) continue;
+  if (c.fr && sansFr(g)) g.trad = { ...g.trad, fr: c.fr };
+  const n = { ...d };
+  if (!d.videos?.length && c.videos.length) Object.assign(n, { videos: c.videos, source: `Steam (${c.jeu})` });
+  if (!d.captures?.length && c.captures.length) n.captures = c.captures;
+  details.set(g.id, n);
+}
+// Résumés français écrits à la main, fidèles à la page officielle du jeu (data/descriptions-fr.json, clé = id),
+// pour les fiches sans texte français à la source. Ne remplace jamais un texte français déjà là.
+const descriptionsFr = JSON.parse(await readFile(new URL('../data/descriptions-fr.json', import.meta.url), 'utf8'));
+for (const g of [...offerts, ...bientot, ...essais, ...f2p, ...indes, ...demos, ...libres]) {
+  if (descriptionsFr[g.id] && sansFr(g)) g.trad = { ...g.trad, fr: descriptionsFr[g.id] };
+}
+
 // ---------- Historique des jeux offerts ----------
 // Les sources ne donnent que les offres en cours : on note chaque jeu offert pendant l'offre (cache.offresVues),
 // et quand il disparaît de GamerPower il passe dans cache.historique (le cache est commité par le workflow).
