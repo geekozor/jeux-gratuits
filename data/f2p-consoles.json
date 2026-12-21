@@ -49,6 +49,8 @@
       "description": "A two-player co-op puzzle adventure: split up inside a frozen castle, you and your partner must talk by walkie-talkie to escape." },
     { "titre": "Trackmania", "plateformes": ["pc", "ps5", "xboxseries"], "genres": ["Racing"], "lien": "https://www.trackmania.com/",
       "description": "Ubisoft Nadeo's arcade racing game: loops, jumps and stunt tracks, a free starter access with seasonal campaigns, and endless tracks made by players." },
+    { "titre": "TrackMania Nations Forever", "plateformes": ["pc"], "genres": ["Racing"], "steam": 11020, "lien": "https://store.steampowered.com/app/11020/TrackMania_Nations_Forever/?l=french",
+      "description": "Nadeo's 2008 stunt racing game, free for good on Steam: build tracks, race solo or online against thousands of players." },
     { "titre": "Cave Story", "plateformes": ["pc"], "genres": ["Platformer", "Action"], "lien": "https://www.cavestory.org/",
       "description": "The cult 2004 freeware action-platformer made by a single developer, Daisuke 'Pixel' Amaya: explore a mysterious cave island and save its inhabitants." },
     { "titre": "OGame", "plateformes": ["navigateur"], "genres": ["Strategy", "MMO"], "lien": "https://ogame.org/",
