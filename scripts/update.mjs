@@ -433,6 +433,8 @@ for (const c of consoles) {
 // API non documentée mais publique et sans clé ; Steam limite à ~200 requêtes / 5 min,
 // d'où le plafond par passage et le cache (null = jeu absent de Steam, on ne recherche plus).
 cache.steam ??= {};
+const bandesAnnonces = JSON.parse(await readFile(new URL('../data/bandes-annonces.json', import.meta.url), 'utf8'));
+for (const g of offerts) g.steam ??= bandesAnnonces._steam[g.titre]; // playtests et DLC : médias du jeu de base
 const MAX_STEAM_PAR_EXECUTION = 60; // 2 requêtes par jeu
 let steamFaits = 0;
 // Nom à chercher sur Steam / Xbox : « Pikmin 4 – Nintendo Switch 2 Edition + Dandori Academy » -> « Pikmin 4 ».
@@ -441,7 +443,7 @@ const nomRecherche = (g) => (g.id.startsWith('nin')
   : g.titre.replace(/\s*\((mobile|itchio|itch\.io)\)$/i, '')); // « Lonesome Village (Mobile) », « Will Glow the Wisp (itchio) »
 const demosNintendo = demos.filter((g) => g.id.startsWith('nin'));
 // Les jeux libres d'abord : peu nombreux, et sans image tant que Steam ne leur en a pas donné.
-for (const g of [...libres, ...bientot, ...offerts.filter((o) => o.type === 'jeu'), ...f2p, ...demosNintendo]) {
+for (const g of [...libres, ...bientot, ...offerts.filter((o) => o.type === 'jeu' || o.steam), ...f2p, ...demosNintendo]) {
   const nom = nomRecherche(g);
   const k = g.steam ? 'app' + g.steam : cle(nom); // steam : numéro de fiche donné à la main (jeu retiré de la vente, nom différent)
   // Fiches lues avant le badge français (sans « fr ») : relues peu à peu, dans le même plafond.
@@ -514,16 +516,16 @@ for (const g of [...offerts, ...bientot, ...f2p, ...indes, ...demos, ...libres])
 
 // ---------- 3 quater. Liste faite à la main : bandes-annonces YouTube (data/bandes-annonces.json) ----------
 // YouTube permet d'intégrer une vidéo connue sans clé ; on vérifie seulement qu'elle existe toujours.
-const bandesAnnonces = JSON.parse(await readFile(new URL('../data/bandes-annonces.json', import.meta.url), 'utf8'));
 for (const g of [...offerts, ...essais, ...f2p, ...demos, ...libres]) {
-  const id = bandesAnnonces[g.titre];
-  const d = details.get(g.id) ?? {};
-  if (!id || d.videos?.length) continue;
-  await facultatif(`YouTube ${g.titre}`, async () => {
+  const entree = bandesAnnonces[g.titre];
+  // Un identifiant seul ne sert qu'aux jeux sans vidéo ; une liste (trailer, gameplay) s'ajoute aux vidéos de Steam.
+  if (!entree || (!Array.isArray(entree) && details.get(g.id)?.videos?.length)) continue;
+  for (const id of [entree].flat()) await facultatif(`YouTube ${g.titre}`, async () => {
     const o = await getJson(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent('https://www.youtube.com/watch?v=' + id)}`);
+    const d = details.get(g.id) ?? {};
     // Sans captures : trois images que YouTube tire de la vidéo (début, milieu, fin).
     const captures = d.captures?.length ? d.captures : ['hq1', 'hq2', 'hq3'].map((n) => `https://i.ytimg.com/vi/${id}/${n}.jpg`);
-    details.set(g.id, { ...d, captures, videos: [{ nom: o.title, youtube: id, miniature: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` }], sourceVideo: 'YouTube' });
+    details.set(g.id, { ...d, captures, videos: [...(d.videos ?? []), { nom: o.title, youtube: id, miniature: `https://i.ytimg.com/vi/${id}/hqdefault.jpg` }], sourceVideo: 'YouTube' });
   });
 }
 

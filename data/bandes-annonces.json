@@ -1,5 +1,13 @@
 {
-  "_lisez-moi": "Bandes-annonces YouTube des gros jeux absents de Steam et de la boutique Xbox, et des jeux libres. Nom du jeu (comme dans l'app) -> identifiant de la vidéo (après watch?v=). Chaîne vérifiée le 20/11/2026 (officielle, ou média connu : IGN, GamingOnLinux). Jeux Rétro (années 90, sans bande-annonce officielle) : courtes vidéos de jeu de la chaîne Squakenet.",
+  "_lisez-moi": "Bandes-annonces YouTube des gros jeux absents de Steam et de la boutique Xbox, et des jeux libres. Nom du jeu (comme dans l'app) -> identifiant de la vidéo (après watch?v=). Chaîne vérifiée le 20/11/2026 (officielle, ou média connu : IGN, GamingOnLinux). Jeux Rétro (années 90, sans bande-annonce officielle) : courtes vidéos de jeu de la chaîne Squakenet. Un identifiant seul ne sert que si le jeu n'a aucune vidéo ; une liste [trailer, gameplay] s'ajoute toujours. _steam : nom d'une offre (playtest, DLC) -> numéro Steam du jeu de base, pour ses vidéos et captures.",
+  "_steam": {
+    "Memoria": 243200,
+    "Teach My Little Sister How To Drive Playtest": 3948460,
+    "Let My Family In Playtest": 4465870,
+    "Avatar Legends: Tagah Character Pack (Steam) DLC": 2424420,
+    "Train Sim World 7: Metrolink Holiday Train Pack": 4678800,
+    "Train Simulator Classic: The Holiday Express (Steam) DLC": 24010
+  },
   "Roblox": "sme76WoJ_-U",
   "Fall Guys": "fpzP_NbKNds",
   "Neverness to Everness": "Rwb4SjpjR2A",
@@ -79,5 +87,12 @@
   "About Fishing Demo": "y8K1dGnTGNc",
   "PICROSS S KONAMI ANTIQUES edition": "0WB9sZzlcaM",
   "Among the Sleep Demo": "spj5dZ1gt7k",
-  "World of Tanks Holiday Ops Bonus Code": "2NFHYo1kNd4"
+  "World of Tanks Holiday Ops Bonus Code": "2NFHYo1kNd4",
+  "Courier of the Dead": "FnbGp4wJg6w",
+  "My Darkest Witch": "x-sa1JgByww",
+  "Calico (Mobile)": ["Wmdr6d56cD0", "hWN-qEtJPic"],
+  "Avatar Legends: Tagah Character Pack (Steam) DLC": ["2NNMAkVn5Xs"],
+  "Train Simulator Classic: The Holiday Express (Steam) DLC": ["JmFpMlmwhIg"],
+  "UFL": ["DkC4PflpE_0", "7wZXrqq5xpE"],
+  "Silver Palace": ["wclwWPo8Gfw", "BS281osYsQw"]
 }
